@@ -86,3 +86,56 @@ client.on('message', message => {
     }
   }
 });
+
+
+
+
+
+
+
+
+
+
+const Discord = require('discord.js'); 
+const client = new Discord . Client ( ) ;    
+urlParser = require('js-video-url-parser');
+var bannedwords ="putain,fuck, chier ".split("");
+ 
+
+
+
+client.on('message', message => {
+  console.log(message.content);
+});
+
+client.on('ready', () => {
+  console.log('Ready!');
+});
+ 
+for (i=0;i<bannedwords.length;i++)
+if (message.content.tolowercase().includes(bannedwords[i])) {
+  message.delete();
+  messsage.reply ("please don't swear!");
+  return
+
+
+}
+
+if (message.content.tolowercase().startwith(prefix + "unmute")) {
+  var mem =message.mention.members.first();
+  if (message.guil.roles.find("name" , "muted")) {
+    member.removerole(message.guild.roles.find("name", "muted")).then(() => {
+    message.channel.send(mem.displayname + "has succesfully unmute!");
+  }).catch(e => {
+    message.channel.send("an error occured!");
+    console.log(e)
+  });
+}
+
+if (messag.content.tolowercase().startswith(prefix + "purge")){
+  var mc = message.content.split(" ")[1];
+  message.channel.bulkDelete(mc);
+}
+};
+      
+
